@@ -10,6 +10,10 @@
 z13ctl
 dist/
 
+# Nix build symlinks
+result
+result-*
+
 
 # Test binary, built with `go test -c`
 *.test

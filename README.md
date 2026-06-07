@@ -32,6 +32,33 @@ sudo install -Dm755 z13ctl /usr/local/bin/z13ctl
 sudo z13ctl setup
 ```
 
+### NixOS
+
+This repo ships a flake with a NixOS module that declaratively replaces
+`sudo z13ctl setup` + `make install-perms-service` + `make install-service`:
+
+```nix
+# flake.nix
+{
+  inputs.z13ctl.url = "github:dahui/z13ctl";
+
+  outputs = { self, nixpkgs, z13ctl }: {
+    nixosConfigurations.my-z13 = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        z13ctl.nixosModules.default
+        ({ ... }: {
+          services.z13ctl.enable = true;
+          # services.z13ctl.group = "wheel";  # optional, defaults to "users"
+        })
+      ];
+    };
+  };
+}
+```
+
+Or try it without installing: `nix run github:dahui/z13ctl -- list`.
+
 See the [Installation guide](https://dahui.github.io/z13ctl/installation/) for
 systemd service setup, source builds, and uninstall instructions.
 

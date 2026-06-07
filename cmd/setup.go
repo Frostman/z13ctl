@@ -19,6 +19,7 @@ var (
 	permsOnlyFlag bool
 )
 
+// NOTE: flake.nix mirrors these rules for the NixOS module. Update both.
 func buildRulesContent(group string) string {
 	return fmt.Sprintf(`# 99-z13ctl.rules — ASUS ROG Flow Z13 device access
 #
@@ -51,6 +52,8 @@ ACTION=="add", SUBSYSTEM=="platform", KERNEL=="asus-nb-wmi", RUN+="/bin/sh -c 'f
 //   - charge_control_end_threshold: created late in asus_nb_wmi probe()
 //   - firmware-attributes current_value: may be created after parent ADD event
 //   - ryzen_smu_drv files: kobject under /sys/kernel/, not a udev device
+//
+// NOTE: flake.nix has an equivalent systemd.services.z13ctl-perms. Update both.
 func buildServiceContent(group string) string {
 	return fmt.Sprintf(`[Unit]
 Description=z13ctl sysfs permissions (battery + firmware-attributes + ryzen_smu)
